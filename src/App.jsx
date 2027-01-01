@@ -9,10 +9,11 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import { categories, featured, process, profile, projects } from './content.js'
+import { categories, featured, heroBackground, process, profile, projects } from './content.js'
 
 // The 3D scene is split into its own chunk so the page text loads first.
 const HeroScene = lazy(() => import('./components/HeroScene.jsx'))
+const HeroBackground = lazy(() => import('./components/HeroBackground.jsx'))
 
 function hasWebGL() {
   try {
@@ -247,6 +248,56 @@ function HeroVisual() {
   )
 }
 
+function HeroBackdrop() {
+  const reducedMotion = useReducedMotion()
+  const [webgl] = useState(hasWebGL)
+  const [shaken, setShaken] = useState(false)
+  const [finePointer] = useState(() => window.matchMedia?.('(hover: hover)').matches ?? true)
+  const onFirstShake = useCallback(() => setShaken(true), [])
+  const { src, face } = heroBackground
+
+  const showHint = webgl && !reducedMotion && !shaken
+
+  return (
+    <div
+      className="hero-bg"
+      style={{
+        backgroundImage: `url(${src})`,
+        backgroundPosition: `${face.x * 100}% ${face.y * 100}%`,
+      }}
+      role="img"
+      aria-label={heroBackground.alt}
+    >
+      {webgl && (
+        <SceneBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <HeroBackground src={src} face={face} reducedMotion={!!reducedMotion} onFirstShake={onFirstShake} />
+          </Suspense>
+        </SceneBoundary>
+      )}
+      <div className="hero-bg-shade" />
+      <AnimatePresence>
+        {showHint && (
+          <motion.p
+            key="hint"
+            className="shake-hint"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0, transition: { delay: 1.6, duration: 0.5, ease } }}
+            exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.3 } }}
+          >
+            <motion.span
+              className="shake-hint-dot"
+              animate={{ scale: [1, 1.5, 1], opacity: [1, 0.4, 1] }}
+              transition={{ duration: 1.4, repeat: Infinity }}
+            />
+            {finePointer ? 'Move your cursor across his face' : 'Drag across his face'}
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
 function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -255,6 +306,7 @@ function Hero() {
 
   return (
     <section className="hero" id="top" ref={ref}>
+      <HeroBackdrop />
       <Embers />
       <motion.div className="hero-inner" style={{ y, opacity }}>
         <motion.div variants={stagger(0.12)} initial="hidden" animate="visible">

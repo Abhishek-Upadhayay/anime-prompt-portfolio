@@ -1,5 +1,15 @@
 // All portfolio text lives here. Edit this file to personalise the site.
 
+// Hero background image. Put your own image in public/ and point `src` at it.
+// `face` marks where the face is, as fractions of the image size measured from the
+// top-left corner. `radius` is the face size as a fraction of the image height.
+// The face shakes when the pointer moves over that area.
+export const heroBackground = {
+  src: '/hero-character.svg',
+  alt: 'Kaen, an original anime character with teal swept hair and a dark high-collared coat',
+  face: { x: 0.8, y: 0.38, radius: 0.16 },
+}
+
 export const profile = {
   name: 'Your Name',
   role: 'Anime prompt designer',

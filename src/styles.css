@@ -182,6 +182,56 @@ h1 {
   color: var(--text);
 }
 
+/* Hero background image with the face-shake effect */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--bg);
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero-bg-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Darkens the left side so the headline stays readable, and fades into the page below. */
+.hero-bg-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(10, 10, 15, 0.94) 0%, rgba(10, 10, 15, 0.82) 36%, rgba(10, 10, 15, 0.25) 62%, rgba(10, 10, 15, 0) 80%),
+    linear-gradient(180deg, rgba(10, 10, 15, 0) 70%, var(--bg) 100%);
+}
+
+.shake-hint {
+  position: absolute;
+  right: max(24px, calc((100% - var(--max)) / 2 + 24px));
+  bottom: 32px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.shake-hint-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fire);
+}
+
 /* Embers */
 .embers {
   position: absolute;
@@ -204,6 +254,16 @@ h1 {
   aspect-ratio: 1.15;
   max-width: 560px;
   margin: 0 auto;
+}
+
+/* On wide screens, drop the orbs below and left of the background character's face
+   so they read as energy he is charging rather than covering him. */
+@media (min-width: 901px) {
+  .scene {
+    max-width: 440px;
+    top: 190px;
+    left: -90px;
+  }
 }
 
 .scene canvas {
@@ -800,6 +860,10 @@ h2 {
   }
   .scene {
     max-width: 420px;
+  }
+  /* Text sits over the character on narrow screens, so shade from the top down instead. */
+  .hero-bg-shade {
+    background: linear-gradient(180deg, rgba(10, 10, 15, 0.9) 0%, rgba(10, 10, 15, 0.8) 45%, rgba(10, 10, 15, 0.35) 75%, var(--bg) 100%);
   }
   .settings,
   .stats {

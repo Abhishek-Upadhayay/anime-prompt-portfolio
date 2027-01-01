@@ -20,6 +20,18 @@ npm run build
 npm run preview  # serves the built files locally
 ```
 
+## Hero background and face shake
+
+Behind the hero is a full-width character image drawn by a WebGL shader (`src/components/HeroBackground.jsx`). When the pointer moves across the character's face, the face area jitters and splits into red and blue channels. The faster the pointer moves, the harder it shakes, and it settles once the pointer leaves. On touch screens, dragging across the face does the same. A hint chip fades out after the first shake.
+
+The image shipped here, `public/hero-character.svg`, is original placeholder art of a character called Kaen. To use your own image:
+
+1. Put an image you made, or have the rights to, in `public/`, for example `public/hero.jpg`. A 16:9 image of at least 1600×900 with the face on the right third works best.
+2. In `src/content.js`, set `heroBackground.src` to `'/hero.jpg'` and update `alt`.
+3. Set `heroBackground.face` to where the face is: `x` and `y` as fractions of the image width and height from the top-left corner, and `radius` as a fraction of the image height.
+
+Without WebGL, the same image shows as a plain CSS background with no shake. With "reduce motion" turned on, the face doesn't shake.
+
 ## Edit the content
 
 All text lives in [`src/content.js`](src/content.js):
@@ -33,6 +45,8 @@ All text lives in [`src/content.js`](src/content.js):
 
 - `src/App.jsx`: page sections and animations
 - `src/components/HeroScene.jsx`: the 3D hero scene (React Three Fiber)
+- `src/components/HeroBackground.jsx`: the hero background image and face-shake shader
+- `public/hero-character.svg`: original placeholder character art
 - `src/styles.css`: styling and responsive layout
 - `src/content.js`: all editable text
 

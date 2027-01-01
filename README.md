@@ -2,6 +2,8 @@
 
 A one-page portfolio for an anime prompt designer, built with React, Vite and Framer Motion. It shows a filterable gallery of Midjourney Niji prompts, a Luffy vs. Doraemon case study with image, animation and Google Flow versions, and copy-to-clipboard buttons for every prompt.
 
+The hero has a 3D scene built with React Three Fiber and Drei: a fire orb and an air orb clash around a pulsing energy core with shockwave rings and sparks. Hovering an orb makes it swell, and the scene tilts toward the pointer. The 3D code loads as a separate chunk after the page text. A 2D version shows while it loads, on devices without WebGL, and if the scene fails. With "reduce motion" turned on, the scene renders one still frame.
+
 ## Run it
 
 Requires Node.js 18 or newer.
@@ -30,6 +32,7 @@ All text lives in [`src/content.js`](src/content.js):
 ## Files
 
 - `src/App.jsx`: page sections and animations
+- `src/components/HeroScene.jsx`: the 3D hero scene (React Three Fiber)
 - `src/styles.css`: styling and responsive layout
 - `src/content.js`: all editable text
 

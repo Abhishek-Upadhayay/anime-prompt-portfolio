@@ -1,14 +1,37 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AnimatePresence,
   LayoutGroup,
   MotionConfig,
   motion,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion'
 import { categories, featured, process, profile, projects } from './content.js'
+
+// The 3D scene is split into its own chunk so the page text loads first.
+const HeroScene = lazy(() => import('./components/HeroScene.jsx'))
+
+function hasWebGL() {
+  try {
+    const canvas = document.createElement('canvas')
+    return !!(window.WebGLRenderingContext && (canvas.getContext('webgl2') || canvas.getContext('webgl')))
+  } catch {
+    return false
+  }
+}
+
+class SceneBoundary extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
+}
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -208,6 +231,22 @@ function Clash() {
   )
 }
 
+function HeroVisual() {
+  const reducedMotion = useReducedMotion()
+  const [webgl] = useState(hasWebGL)
+  const fallback = <Clash />
+
+  if (!webgl) return fallback
+
+  return (
+    <SceneBoundary fallback={fallback}>
+      <Suspense fallback={fallback}>
+        <HeroScene reducedMotion={!!reducedMotion} />
+      </Suspense>
+    </SceneBoundary>
+  )
+}
+
 function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -247,7 +286,7 @@ function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.3, ease }}
         >
-          <Clash />
+          <HeroVisual />
         </motion.div>
       </motion.div>
     </section>
